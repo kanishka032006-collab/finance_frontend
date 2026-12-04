@@ -1,5 +1,5 @@
 import React from 'react';
-import { Menu, ShieldCheck } from 'lucide-react';
+import { Globe2, Menu, ShieldCheck } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import StatusBadge from './StatusBadge';
 import { useLanguage } from '../../context/LanguageContext';
@@ -31,7 +31,7 @@ const Navbar = ({ onToggleSidebar }) => {
         <div className="flex items-center gap-2.5 lg:hidden min-w-0">
           <div className="w-9 h-9 rounded-full bg-white border border-[#2446A8]/30 shadow-xs flex items-center justify-center p-0.5 overflow-hidden shrink-0 ring-2 ring-[#2446A8]/10 aspect-square">
             <img
-              src="/tamilfins-logo.jpg"
+              src="/tamilfins-mark.png"
               alt="TamilFins"
               className="w-full h-full object-contain rounded-full"
             />
@@ -59,10 +59,8 @@ const Navbar = ({ onToggleSidebar }) => {
 
       {/* Right section: Language selector, Role badge & User profile */}
       <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-        <label className="flex items-center gap-1.5 text-xs font-semibold text-[#17233C]" title="Language">
-          <span aria-hidden="true" className="text-[#2446A8] hidden xs:inline font-bold">
-            文
-          </span>
+        <label className="navbar-language-picker" title="Language">
+          <Globe2 className="navbar-language-icon" aria-hidden="true" />
           <select
             value={language}
             onChange={(event) => setLanguage(event.target.value)}

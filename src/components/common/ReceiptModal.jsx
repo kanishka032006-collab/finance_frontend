@@ -36,7 +36,7 @@ const ReceiptModal = ({ isOpen, onClose, receipt }) => {
               <div className="flex items-center gap-2.5">
                 <div className="w-11 h-11 rounded-full bg-white border border-[#2446A8]/30 shadow-xs flex items-center justify-center p-0.5 overflow-hidden shrink-0 ring-2 ring-[#2446A8]/10 aspect-square">
                   <img
-                    src="/tamilfins-logo.jpg"
+                    src="/tamilfins-mark.png"
                     alt="TamilFins"
                     className="w-full h-full object-contain rounded-full"
                   />

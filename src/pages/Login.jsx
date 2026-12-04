@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { ArrowRight, LockKeyhole, Mail, ShieldAlert, Eye, EyeOff, ShieldCheck, TrendingUp } from 'lucide-react';
+import { ArrowRight, Globe2, LockKeyhole, Mail, ShieldAlert, Eye, EyeOff, ShieldCheck, TrendingUp } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
 import api from '../services/api';
@@ -72,7 +72,7 @@ const Login = () => {
       <div className="login-layout">
         <section className="login-intro" aria-label="TamilFins">
           <a className="login-brand" href="/login" aria-label={t('TamilFins home')}>
-            <span className="login-brand-mark"><img src="/tamilfins-logo.jpg" alt="" /></span>
+            <span className="login-brand-mark"><img src="/tamilfins-mark.png" alt="" /></span>
             <span className="login-brand-copy"><span className="login-brand-name">Tamil<span>Fins</span></span><small>{t('Plan • Grow • Prosper')}</small></span>
           </a>
           <div className="login-intro-copy">
@@ -102,12 +102,15 @@ const Login = () => {
         <section className="login-form-side">
           <div className="login-lang-bar">
             <label htmlFor="login-language">{t('Language')}</label>
-            <select id="login-language" value={language} onChange={(event) => setLanguage(event.target.value)}>
-              <option value="en">English</option><option value="ta">தமிழ்</option><option value="hi">हिन्दी</option>
-            </select>
+            <div className="login-language-picker">
+              <Globe2 size={15} aria-hidden="true" />
+              <select id="login-language" value={language} onChange={(event) => setLanguage(event.target.value)}>
+                <option value="en">English</option><option value="ta">தமிழ்</option><option value="hi">हिन्दी</option>
+              </select>
+            </div>
           </div>
           <div className="login-card">
-            <div className="login-card-head"><div className="login-card-brand"><img src="/tamilfins-logo.jpg" alt="TamilFins" /><strong>TamilFins</strong></div><span className="login-card-secure">{t('SECURE PORTAL')}</span></div>
+            <div className="login-card-head"><div className="login-card-brand"><img src="/tamilfins-mark.png" alt="TamilFins" /><strong>TamilFins</strong></div><span className="login-card-secure">{t('SECURE PORTAL')}</span></div>
             <p className="login-card-overline">{t('WELCOME BACK')}</p>
             <h2>{t('Sign in to portal')}</h2>
             <p className="login-card-subtitle">{t('Enter your account details to access your workspace.')}</p>

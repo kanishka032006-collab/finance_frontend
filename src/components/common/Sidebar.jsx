@@ -201,7 +201,7 @@ const Sidebar = ({ isOpen, setIsOpen }) => {
           <div className="flex items-center gap-3 min-w-0">
             <div className="w-10 h-10 rounded-full bg-white border-2 border-[#13A89E]/40 shadow-md flex items-center justify-center p-1 overflow-hidden shrink-0 ring-2 ring-white/20 aspect-square">
               <img
-                src="/tamilfins-logo.jpg"
+                src="/tamilfins-mark.png"
                 alt="TamilFins Logo"
                 className="w-full h-full object-contain rounded-full"
               />
