@@ -339,7 +339,41 @@ html[lang="ta"] .text-\[9px\] {
     width: 100%;
     margin: 0;
     padding: 20px;
+    box-sizing: border-box;
     background: white;
+  }
+
+  .print-modal-root {
+    position: static !important;
+    display: block !important;
+    overflow: visible !important;
+    height: auto !important;
+    min-height: 0 !important;
+  }
+  .print-modal-backdrop,
+  .print-modal-header {
+    display: none !important;
+  }
+  .print-modal-layout {
+    display: block !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+  }
+  .print-modal-content {
+    position: static !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    transform: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+  .print-modal-body {
+    max-height: none !important;
+    padding: 0 !important;
+    overflow: visible !important;
   }
 
   body.tridin-printing .tridin-print-target,

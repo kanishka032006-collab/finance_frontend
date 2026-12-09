@@ -20,7 +20,7 @@ const ReceiptModal = ({ isOpen, onClose, receipt }) => {
   };
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose} title="Payment Receipt Voucher" maxWidth="max-w-xl">
+    <Modal isOpen={isOpen} onClose={onClose} title="Payment Receipt Voucher" maxWidth="max-w-xl" printable>
       <div className="space-y-5">
         {/* Printable Area */}
         <div

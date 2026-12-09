@@ -10,7 +10,6 @@ import {
   ArrowUpRight,
   PlusCircle,
   Clock,
-  Printer,
   ChevronRight,
   Coins,
   UserCog,
@@ -30,6 +29,7 @@ import {
 import api from '../services/api';
 import ReceiptModal from '../components/common/ReceiptModal';
 import PrintPDFButton from '../components/common/PrintPDFButton';
+import RecentPaymentsCard from '../components/common/RecentPaymentsCard';
 
 const AdminDashboard = () => {
   const [data, setData] = useState(null);
@@ -428,67 +428,13 @@ const AdminDashboard = () => {
         </div>
       </div>
 
-      {/* Two Column: Recent Transactions & Overdue Borrowers */}
+      {/* Two Column: Payment History & Overdue Borrowers */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
-        {/* Recent Transactions List */}
-        <div className="bg-white rounded-2xl border border-[#E2E8F4] shadow-card overflow-hidden min-w-0">
-          <div className="p-4 sm:p-5 border-b border-[#E2E8F4] flex items-center justify-between gap-2 bg-[#F5F7FC]/70">
-            <div className="min-w-0">
-              <h3 className="text-base font-bold text-[#17233C]">Recent Transactions</h3>
-              <p className="text-xs text-[#718096]">Latest field & bank collections posted</p>
-            </div>
-            <button
-              type="button"
-              onClick={() => navigate('/payments')}
-              className="text-xs font-bold text-[#2446A8] hover:text-[#1B3685] flex items-center gap-1 shrink-0 min-h-[36px] px-2 rounded-lg hover:bg-[#EEF2FC] transition"
-            >
-              View All <ChevronRight className="w-3.5 h-3.5" />
-            </button>
-          </div>
-          <div className="divide-y divide-[#E2E8F4]">
-            {recentTransactions?.length === 0 ? (
-              <div className="p-8 text-center text-xs text-[#718096]">No data available</div>
-            ) : (
-              recentTransactions?.map((t) => (
-                <div
-                  key={t.id}
-                  className="p-3.5 sm:p-4 flex items-center justify-between gap-3 hover:bg-[#F5F7FC]/60 transition"
-                >
-                  <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-9 h-9 rounded-xl bg-[#EEF2FC] text-[#2446A8] border border-[#2446A8]/15 flex items-center justify-center font-bold text-xs shrink-0 font-num">
-                      {t.paymentMethod === 'UPI' ? 'UPI' : t.paymentMethod === 'CASH' ? '₹' : 'BK'}
-                    </div>
-                    <div className="min-w-0">
-                      <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
-                        <span className="text-xs font-bold text-[#17233C] truncate">{t.customer?.name}</span>
-                        <span className="text-[10px] font-code text-[#718096]">{t.account?.accountNumber}</span>
-                      </div>
-                      <p className="text-[11px] text-[#718096] truncate">
-                        {new Date(t.paymentDate).toLocaleDateString('en-IN')} • {t.collector?.name}
-                      </p>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-2 shrink-0">
-                    <div className="text-right">
-                      <span className="text-xs sm:text-sm font-extrabold text-[#0D857D] font-num block">
-                        +₹{Number(t.amount).toLocaleString('en-IN')}
-                      </span>
-                      <span className="text-[10px] text-[#718096] font-code">{t.receiptNumber}</span>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => viewReceipt(t.receiptNumber)}
-                      aria-label="Print Receipt"
-                      className="min-w-[36px] min-h-[36px] flex items-center justify-center rounded-xl text-[#718096] hover:text-[#2446A8] hover:bg-[#EEF2FC] transition"
-                    >
-                      <Printer className="w-4 h-4" />
-                    </button>
-                  </div>
-                </div>
-              ))
-            )}
-          </div>
-        </div>
+        <RecentPaymentsCard
+          payments={recentTransactions}
+          onViewAll={() => navigate('/payments')}
+          onViewReceipt={viewReceipt}
+        />
 
         {/* Overdue Borrowers */}
         <div className="bg-white rounded-2xl border border-[#E45B68]/30 shadow-card overflow-hidden min-w-0">

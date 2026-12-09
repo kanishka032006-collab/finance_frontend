@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import api, { downloadAuthenticatedFile } from '../services/api';
 import ReceiptModal from '../components/common/ReceiptModal';
+import RecentPaymentsCard from '../components/common/RecentPaymentsCard';
 import { useAuth } from '../context/AuthContext';
 import PrintPDFButton from '../components/common/PrintPDFButton';
 
@@ -40,6 +41,18 @@ const AuditorDashboard = () => {
     fetchAuditorData();
   }, []);
 
+  const viewReceipt = async (receiptNumber) => {
+    try {
+      const res = await api.get(`/payments/receipt/${receiptNumber}`);
+      if (res.data.success) {
+        setSelectedReceipt(res.data.receipt);
+        setReceiptModalOpen(true);
+      }
+    } catch (err) {
+      console.error('Failed to fetch receipt:', err);
+    }
+  };
+
   const handleExportCSV = async (type) => {
     try {
       await downloadAuthenticatedFile('/reports/export', { type }, `report_${type}.csv`);
@@ -59,7 +72,7 @@ const AuditorDashboard = () => {
     );
   }
 
-  const { metrics, auditorStats } = data || {};
+  const { metrics, auditorStats, recentTransactions } = data || {};
 
   return (
     <div id="printable-area" className="space-y-4 sm:space-y-6">
@@ -224,6 +237,12 @@ const AuditorDashboard = () => {
 
       {/* Two Column: Reversals Inspection & Live Audit Stream */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
+        <RecentPaymentsCard
+          payments={recentTransactions}
+          onViewAll={() => navigate('/payments')}
+          onViewReceipt={viewReceipt}
+        />
+
         <div className="bg-white rounded-2xl border border-[#E45B68]/30 shadow-card overflow-hidden min-w-0">
           <div className="p-4 sm:p-5 border-b border-[#E45B68]/20 flex items-center justify-between gap-2 bg-[#FDF0F1]/70">
             <div className="min-w-0">
